@@ -240,6 +240,29 @@
             background: #e7ddd0;
         }
 
+        /* Фото и видео кулинарного поединка показываем целиком */
+        .slider-slide img[src="Post_058.jpg"],
+        .slider-slide img[src="Post_059.jpg"],
+        .slider-slide img[src="Post_060.jpg"],
+        .slider-slide img[src="Post_061.jpg"],
+        .slider-slide img[src="Post_062.jpg"],
+        .slider-slide img[src="Post_063.jpg"],
+        .slider-slide img[src="Post_064.jpg"],
+        .slider-slide img[src="Post_065.jpg"],
+        .slider-slide img[src="Post_066.jpg"],
+        .slider-slide img[src="Post_067.jpg"] {
+            object-fit: contain;
+            background: #e7ddd0;
+        }
+
+        .slider-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #000000;
+        }
+
         .slider-btn {
             position: absolute;
             top: 50%;
@@ -540,6 +563,49 @@
     <div class="year-category">
         <div class="year-badge">2026</div>
         <div class="cards-grid" id="cards2026Grid">
+
+            <div class="merged-card">
+                <div class="gallery-images">
+                    <img src="Post_058.jpg" alt="Мальчик с наставником готовит бутерброды">
+                    <img src="Post_059.jpg" alt="Дети и взрослые вместе готовят бутерброды">
+                    <img src="Post_060.jpg" alt="Ребята делают рулет из лаваша">
+                    <img src="Post_061.jpg" alt="Девочки нарезают огурцы для бутербродов">
+                    <img src="Post_062.jpg" alt="Девочки показывают готовые бутерброды">
+                    <img src="Post_063.jpg" alt="Наталья Юрьевна угощает детей салатом">
+                    <img src="Post_064.jpg" alt="Наталья Юрьевна с готовым салатом">
+                    <img src="Post_065.jpg" alt="Групповое фото участников кулинарного поединка">
+                    <img src="Post_066.jpg" alt="Дети и наставники на кулинарном поединке">
+                    <img src="Post_067.jpg" alt="Общее фото детей с готовыми блюдами">
+                    <video src="Post_068.mp4" poster="Post_067.jpg" controls playsinline preload="metadata" aria-label="Видео с кулинарного поединка в Шаталовском детском доме"></video>
+                </div>
+                <div class="card-content">
+                    <p><strong>«Щедрый вторник» — Кулинарный поединок состоялся! 🍽️</strong></p>
+                    <p><strong>1 декабря</strong> в столовой «Шаталовского детского дома» (СОГБУ) прошёл кулинарный поединок для детей-сирот и детей, оставшихся без попечения родителей. Мероприятие было проведено в честь акции «Щедрый вторник». В нём приняли участие дети от 8 до 18 лет.</p>
+                    <p>Организатор и финансирование мероприятия — <strong>АНО «Центр социально-правовой и психолого-педагогической помощи лицам, оказавшимся в трудной жизненной ситуации „Надежда“»</strong>.</p>
+                    <p>Под руководством взрослого наставника — генерального директора АНО «Надежда» <strong>Сидоренковой Натальи Юрьевны</strong> — ребята научились готовить простые, но очень вкусные блюда:</p>
+                    <ul>
+                        <li>🥗 Рулет из лаваша с крабовой начинкой</li>
+                        <li>🥗 Салат «Мимоза» на чипсах</li>
+                        <li>🍲 Салат в тарталетках</li>
+                        <li>🥪 Бутерброды со шпротами</li>
+                        <li>🥪 Бутерброды с колбасой</li>
+                        <li>🥪 Бутерброды с крабовой начинкой</li>
+                        <li>🥤 Компот яблочный с малиной</li>
+                    </ul>
+                    <p>🎁 Ребята получили призы и подарки.</p>
+                    <p>Все дети были активны, радостны и с удовольствием участвовали в процессе. Особенно им понравилось то, что они могли сами дегустировать свои блюда и угощать своих близких!</p>
+                    <p>В следующий раз присоединяйтесь к нам — ребята очень любят и ждут гостей! ❤️</p>
+                    <p>Спасибо всем, кто поддержал это событие. <strong>Вместе мы сделали этот день ярким, вкусным и запоминающимся!</strong></p>
+                    <p>
+                        <span class="hashtag">#ЩедрыйВторник</span>
+                        <span class="hashtag">#АНОНадежда</span>
+                        <span class="hashtag">#ШаталовскийДетскийДом</span>
+                        <span class="hashtag">#ДетскийДом</span>
+                        <span class="hashtag">#КулинарныйПоединок</span>
+                        <span class="hashtag">#ДобрыеДела</span>
+                    </p>
+                </div>
+            </div>
 
             <div class="merged-card">
                 <div class="gallery-images">
@@ -1094,12 +1160,14 @@
     (function() {
         // УНИВЕРСАЛЬНЫЙ СЛАЙДЕР из img внутри .gallery-images
         function buildSliderFromGallery(galleryContainer, cardElement) {
-            const imgElements = Array.from(galleryContainer.querySelectorAll('img'));
-            if (imgElements.length === 0) return;
+            const mediaElements = Array.from(galleryContainer.querySelectorAll('img, video'));
+            if (mediaElements.length === 0) return;
 
-            const slidesData = imgElements.map((img, idx) => ({
-                src: img.getAttribute('src'),
-                alt: img.getAttribute('alt') || `Фото ${idx+1}`
+            const slidesData = mediaElements.map((media, idx) => ({
+                type: media.tagName.toLowerCase(),
+                src: media.getAttribute('src'),
+                poster: media.getAttribute('poster'),
+                alt: media.getAttribute('alt') || media.getAttribute('aria-label') || `Медиа ${idx+1}`
             }));
 
             galleryContainer.style.display = 'none';
@@ -1112,18 +1180,41 @@
             slidesData.forEach((slide) => {
                 const slideDiv = document.createElement('div');
                 slideDiv.className = 'slider-slide';
-                const img = document.createElement('img');
-                img.src = slide.src;
-                img.alt = slide.alt;
-                img.loading = "lazy";
-                img.onerror = function() {
-                    if (!this.dataset.fallback) {
-                        this.dataset.fallback = 'true';
-                        this.src = "https://picsum.photos/id/104/600/450";
-                        this.alt = "фото временно недоступно";
-                    }
-                };
-                slideDiv.appendChild(img);
+
+                if (slide.type === 'video') {
+                    const video = document.createElement('video');
+                    video.src = slide.src;
+                    if (slide.poster) video.poster = slide.poster;
+                    video.controls = true;
+                    video.playsInline = true;
+                    video.preload = 'metadata';
+                    video.setAttribute('aria-label', slide.alt);
+                    video.addEventListener('play', () => {
+                        if (sliderContainer.autoInterval) {
+                            clearInterval(sliderContainer.autoInterval);
+                            sliderContainer.autoInterval = null;
+                        }
+                    });
+                    video.addEventListener('ended', () => {
+                        goToSlide(currentIndex + 1 >= slidesData.length ? 0 : currentIndex + 1);
+                        resetAutoPlayForSlider(sliderContainer);
+                    });
+                    slideDiv.appendChild(video);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = slide.src;
+                    img.alt = slide.alt;
+                    img.loading = "lazy";
+                    img.onerror = function() {
+                        if (!this.dataset.fallback) {
+                            this.dataset.fallback = 'true';
+                            this.src = "https://picsum.photos/id/104/600/450";
+                            this.alt = "фото временно недоступно";
+                        }
+                    };
+                    slideDiv.appendChild(img);
+                }
+
                 track.appendChild(slideDiv);
             });
             sliderContainer.appendChild(track);
@@ -1146,17 +1237,8 @@
                 dot.setAttribute('data-index', i);
                 dot.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const currentSlider = dot.closest('.slider-container');
-                    if (currentSlider) {
-                        const trackElem = currentSlider.querySelector('.slider-track');
-                        const newIndex = i;
-                        const slideWidth = trackElem.parentElement.clientWidth;
-                        trackElem.style.transform = `translateX(-${newIndex * slideWidth}px)`;
-                        const dots = currentSlider.querySelectorAll('.slider-dot');
-                        dots.forEach((d, idx) => idx === newIndex ? d.classList.add('active') : d.classList.remove('active'));
-                        if (currentSlider.sliderCurrentIndex !== undefined) currentSlider.sliderCurrentIndex = newIndex;
-                        resetAutoPlayForSlider(currentSlider);
-                    }
+                    goToSlide(i);
+                    resetAutoPlayForSlider(sliderContainer);
                 });
                 dotsContainer.appendChild(dot);
             }
@@ -1176,7 +1258,19 @@
                 const maxIndex = slidesData.length - 1;
                 if (index < 0) index = 0;
                 if (index > maxIndex) index = maxIndex;
+                const previousIndex = currentIndex;
                 currentIndex = index;
+                if (index !== previousIndex) {
+                    sliderContainer.querySelectorAll('video').forEach((video) => {
+                        if (!video.paused) video.pause();
+                    });
+                }
+                if (slidesData[currentIndex] && slidesData[currentIndex].type === 'video') {
+                    if (sliderContainer.autoInterval) {
+                        clearInterval(sliderContainer.autoInterval);
+                        sliderContainer.autoInterval = null;
+                    }
+                }
                 if (sliderContainer.sliderCurrentIndex !== undefined) sliderContainer.sliderCurrentIndex = currentIndex;
                 const translateValue = -currentIndex * slideWidth;
                 if (skipSmooth) {
@@ -1201,6 +1295,10 @@
 
             function resetAutoPlayForSlider(sliderC) {
                 if (sliderC.autoInterval) clearInterval(sliderC.autoInterval);
+                if (slidesData[currentIndex] && slidesData[currentIndex].type === 'video') {
+                    sliderC.autoInterval = null;
+                    return;
+                }
                 sliderC.autoInterval = setInterval(() => {
                     if (document.hasFocus() && sliderC.isConnected && sliderC.closest('.merged-card')) {
                         const nextBtn = sliderC.querySelector('.slider-next');
@@ -1221,7 +1319,7 @@
             document.querySelectorAll('.merged-card').forEach(card => {
                 if (card.querySelector('.slider-container')) return;
                 const galleryDiv = card.querySelector('.gallery-images');
-                if (galleryDiv && galleryDiv.querySelectorAll('img').length > 0) buildSliderFromGallery(galleryDiv, card);
+                if (galleryDiv && galleryDiv.querySelectorAll('img, video').length > 0) buildSliderFromGallery(galleryDiv, card);
             });
         }
         initAllImgBasedSliders();
