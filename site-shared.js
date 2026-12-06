@@ -20,9 +20,8 @@
 
   /* -------------------- Лёгкий снег на всех страницах --------------------
      Тонкий слой снежинок поверх контента (но под шапкой). Не мешает
-     нажимать кнопки, не грузит телефон и отключается при reduced-motion. */
+     нажимать кнопки и почти не нагружает телефон. */
   function initSnow() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (document.getElementById("nh-snow")) return;
 
     var canvas = document.createElement("canvas");
@@ -63,15 +62,15 @@
     })();
 
     function makeFlake(anywhere) {
-      var r = 0.7 + Math.random() * 1.3;
+      var r = 0.9 + Math.random() * 1.5;
       return {
         x: Math.random() * width,
         y: anywhere ? Math.random() * height : -12,
         r: r,
-        vy: 0.28 + r * 0.26 + Math.random() * 0.2,
+        vy: 0.3 + r * 0.26 + Math.random() * 0.2,
         phase: Math.random() * Math.PI * 2,
         drift: 0.22 + Math.random() * 0.5,
-        alpha: 0.26 + Math.random() * 0.42
+        alpha: 0.34 + Math.random() * 0.44
       };
     }
 
@@ -82,7 +81,7 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var target = Math.round(Math.min(48, Math.max(18, width / 36)));
+      var target = Math.round(Math.min(60, Math.max(24, width / 27)));
       while (flakes.length < target) flakes.push(makeFlake(true));
       if (flakes.length > target) flakes.length = target;
     }
@@ -108,7 +107,7 @@
         if (f.x < -12) f.x = width + 12;
 
         ctx.globalAlpha = f.alpha;
-        var s = f.r * 3.2;
+        var s = f.r * 3.8;
         ctx.drawImage(sprite, f.x - s / 2, f.y - s / 2, s, s);
       }
       ctx.globalAlpha = 1;
