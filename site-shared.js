@@ -15,7 +15,123 @@
     initGalleryLightbox();
     initInstallPrompt();
     initPageFadeIn();
+    initSnow();
   });
+
+  /* -------------------- Лёгкий снег на всех страницах --------------------
+     Тонкий слой снежинок поверх контента (но под шапкой). Не мешает
+     нажимать кнопки, не грузит телефон и отключается при reduced-motion. */
+  function initSnow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.getElementById("nh-snow")) return;
+
+    var canvas = document.createElement("canvas");
+    canvas.id = "nh-snow";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText =
+      "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;" +
+      "z-index:40;display:block;";
+    document.body.appendChild(canvas);
+
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var width = 0;
+    var height = 0;
+    var flakes = [];
+    var running = true;
+    var last = 0;
+    var raf = 0;
+
+    // Мягкая снежинка-спрайт рисуется один раз, дальше только копируется.
+    var sprite = (function () {
+      var size = 32;
+      var c = document.createElement("canvas");
+      c.width = c.height = size;
+      var g = c.getContext("2d");
+      var grd = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      grd.addColorStop(0, "rgba(255,255,255,1)");
+      grd.addColorStop(0.4, "rgba(248,252,255,0.9)");
+      grd.addColorStop(0.75, "rgba(226,240,252,0.35)");
+      grd.addColorStop(1, "rgba(226,240,252,0)");
+      g.fillStyle = grd;
+      g.beginPath();
+      g.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      g.fill();
+      return c;
+    })();
+
+    function makeFlake(anywhere) {
+      var r = 0.7 + Math.random() * 1.3;
+      return {
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : -12,
+        r: r,
+        vy: 0.28 + r * 0.26 + Math.random() * 0.2,
+        phase: Math.random() * Math.PI * 2,
+        drift: 0.22 + Math.random() * 0.5,
+        alpha: 0.26 + Math.random() * 0.42
+      };
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var target = Math.round(Math.min(48, Math.max(18, width / 36)));
+      while (flakes.length < target) flakes.push(makeFlake(true));
+      if (flakes.length > target) flakes.length = target;
+    }
+
+    function frame(ts) {
+      if (!running) return;
+      if (!last) last = ts;
+      var dt = Math.min(50, ts - last) / 16.6667;
+      last = ts;
+      var time = ts / 1000;
+
+      ctx.clearRect(0, 0, width, height);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy * dt;
+        f.x += (Math.sin(time * 0.6 + f.phase) * f.drift + 0.12) * dt;
+
+        if (f.y > height + 12) {
+          f.y = -12;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 12) f.x = -12;
+        if (f.x < -12) f.x = width + 12;
+
+        ctx.globalAlpha = f.alpha;
+        var s = f.r * 3.2;
+        ctx.drawImage(sprite, f.x - s / 2, f.y - s / 2, s, s);
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        running = false;
+        cancelAnimationFrame(raf);
+        last = 0;
+      } else if (!running) {
+        running = true;
+        last = 0;
+        raf = requestAnimationFrame(frame);
+      }
+    });
+
+    raf = requestAnimationFrame(frame);
+  }
 
   /* -------------------- Подсветка текущего пункта меню -------------------- */
   function initActiveNavLink() {

@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Ёлка желаний — АНО Центр «Надежда»</title>
+    <meta name="description" content="Ёлка желаний АНО Центр «Надежда»: загадайте желание или исполните чужое. Оставьте заявку через форму на странице.">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" sizes="32x32" href="Логотип с подсветкой.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Логотип с подсветкой.png">
+    <link rel="apple-touch-icon" href="Логотип с подсветкой.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --elka-ink: #12324a;
+            --elka-muted: #5c7690;
+            --elka-navy: #1e3a5f;
+            --elka-blue: #2b6c9e;
+            --elka-night: #061b2a;
+            --elka-gold: #ffcd7e;
+            --elka-gold-deep: #f0a93b;
+            --elka-green: #1f6b4d;
+            --elka-ease: cubic-bezier(.22, .61, .36, 1);
+        }
+
+        body {
+            font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            background-color: #f8faff;
+            color: var(--elka-ink);
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        /* --- ШАПКА --- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            padding: 12px 0;
+            transition: all 0.2s;
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(230, 240, 255, 0.6);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #1e3a5f;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e3a5f;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #2b6c9e;
+            border-bottom-color: #2b6c9e;
+        }
+
+        /* --- ГЕРОЙ --- */
+        .elka-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 82px 0 92px;
+            color: #fff;
+            background:
+                radial-gradient(900px 520px at 12% 0%, rgba(43, 108, 158, 0.5), transparent 62%),
+                radial-gradient(760px 430px at 88% 12%, rgba(33, 166, 122, 0.3), transparent 62%),
+                radial-gradient(700px 420px at 50% 110%, rgba(255, 205, 126, 0.22), transparent 65%),
+                linear-gradient(150deg, #061b2a 0%, #0a2b3e 46%, #0c3838 100%);
+        }
+
+        .elka-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.85;
+            background-image:
+                radial-gradient(2px 2px at 9% 26%, rgba(255,255,255,.9), transparent 60%),
+                radial-gradient(1.5px 1.5px at 18% 72%, rgba(255,255,255,.7), transparent 60%),
+                radial-gradient(2px 2px at 31% 18%, rgba(255,255,255,.75), transparent 60%),
+                radial-gradient(1.5px 1.5px at 44% 82%, rgba(255,255,255,.55), transparent 60%),
+                radial-gradient(2px 2px at 61% 12%, rgba(255,255,255,.7), transparent 60%),
+                radial-gradient(1.5px 1.5px at 73% 64%, rgba(255,255,255,.6), transparent 60%),
+                radial-gradient(2px 2px at 86% 28%, rgba(255,255,255,.8), transparent 60%),
+                radial-gradient(1.5px 1.5px at 94% 78%, rgba(255,255,255,.55), transparent 60%);
+            pointer-events: none;
+        }
+
+        .elka-hero::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -190px;
+            width: 900px;
+            height: 420px;
+            transform: translateX(-50%);
+            background: radial-gradient(ellipse at center, rgba(255, 205, 126, 0.22), transparent 66%);
+            filter: blur(10px);
+            pointer-events: none;
+        }
+
+        .elka-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 880px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .elka-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 18px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffe6b8;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            backdrop-filter: blur(6px);
+        }
+        .elka-badge i { color: var(--elka-gold); }
+
+        .elka-hero h1 {
+            margin: 20px 0 18px;
+            font-size: clamp(2.7rem, 6.4vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.03;
+            letter-spacing: -0.035em;
+        }
+
+        .elka-hero h1 span {
+            color: #ffd88f;
+        }
+
+        .elka-hero p {
+            max-width: 660px;
+            margin: 0 auto;
+            color: #d8e8f3;
+            font-size: clamp(1rem, 1.55vw, 1.18rem);
+        }
+
+        .elka-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .elka-btn-primary,
+        .elka-btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.97rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .elka-btn-primary {
+            background: #ffcd7e;
+            color: #3a2400;
+            border: 1px solid #eab55e;
+            box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.5);
+        }
+        .elka-btn-primary:hover {
+            background: #f5bc5f;
+            border-color: #dda549;
+            box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.55);
+        }
+
+        .elka-btn-ghost {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .elka-btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.46);
+        }
+
+        .elka-hero-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: #a9c4d6;
+            font-size: 0.85rem;
+        }
+        .elka-hero-note i { color: #ff9eae; }
+
+        /* --- СЕКЦИЯ С ЁЛКОЙ --- */
+        .tree-section {
+            position: relative;
+            padding: 78px 0 30px;
+            background: linear-gradient(180deg, #f8faff 0%, #eef5fd 58%, #f8faff 100%);
+        }
+
+        .section-head {
+            max-width: 720px;
+            margin: 0 auto 44px;
+            text-align: center;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 4px;
+            background: #fff4dd;
+            color: #a97012;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .section-head h2 {
+            margin: 15px 0 12px;
+            font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #0f2c44;
+        }
+
+        .section-head p {
+            color: var(--elka-muted);
+            font-size: 1.02rem;
+        }
+
+        .tree-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* --- ПАНЕЛЬ С ЁЛКОЙ --- */
+        .tree-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 28px 20px 24px;
+            border-radius: 12px;
+            background:
+                radial-gradient(2px 2px at 8% 18%, rgba(255,255,255,.85), transparent 60%),
+                radial-gradient(1.5px 1.5px at 22% 9%, rgba(255,255,255,.65), transparent 60%),
+                radial-gradient(2px 2px at 39% 15%, rgba(255,255,255,.7), transparent 60%),
+                radial-gradient(1.5px 1.5px at 58% 7%, rgba(255,255,255,.6), transparent 60%),
+                radial-gradient(2px 2px at 74% 16%, rgba(255,255,255,.8), transparent 60%),
+                radial-gradient(1.5px 1.5px at 90% 10%, rgba(255,255,255,.6), transparent 60%),
+                radial-gradient(1.5px 1.5px at 14% 44%, rgba(255,255,255,.5), transparent 60%),
+                radial-gradient(1.5px 1.5px at 85% 38%, rgba(255,255,255,.5), transparent 60%),
+                radial-gradient(120% 80% at 50% 0%, #155a57 0%, #0a3041 46%, #061d2b 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 22px 48px -30px rgba(9, 39, 58, 0.55);
+        }
+
+        .tree-panel::after {
+            content: "";
+            position: absolute;
+            left: -8%;
+            right: -8%;
+            bottom: -36px;
+            height: 120px;
+            background:
+                radial-gradient(50% 100% at 24% 100%, #eef8ff 0 42%, transparent 72%),
+                radial-gradient(60% 100% at 72% 100%, #e3f2fd 0 46%, transparent 76%),
+                radial-gradient(80% 100% at 50% 100%, #f7fcff 0 40%, transparent 74%);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        .tree-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 545px;
+            margin: 0 auto;
+            aspect-ratio: 600 / 760;
+        }
+
+        .tree-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.28));
+        }
+
+        .tree-svg .bulb {
+            animation: bulbTwinkle 3.2s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .tree-svg .bulb:nth-of-type(2n) { animation-delay: -0.8s; }
+        .tree-svg .bulb:nth-of-type(3n) { animation-delay: -1.6s; }
+        .tree-svg .bulb:nth-of-type(5n) { animation-delay: -2.3s; }
+
+        @keyframes bulbTwinkle {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
+
+        .tree-toys {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .tree-toy {
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            width: calc(var(--s, 1) * 11.2%);
+            transform: translateX(-50%);
+        }
+
+        .tree-toy-swing {
+            transform-origin: 50% 0;
+            animation: toySway var(--dur, 5.6s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes toySway {
+            0%, 100% { transform: rotate(-2.4deg); }
+            50% { transform: rotate(2.4deg); }
+        }
+
+        .toy-string {
+            display: block;
+            width: 2px;
+            height: 20px;
+            margin: 0 auto;
+            border-radius: 2px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.8));
+            box-shadow: 0 0 6px rgba(255,255,255,0.25);
+        }
+
+        .toy-visual {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-top: -2px;
+        }
+
+        .toy-ghost {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 32% 24%, rgba(255,255,255,0.95) 0 5%, rgba(255,255,255,0.35) 7% 11%, transparent 18%),
+                radial-gradient(circle at 34% 28%, var(--ball, #d43a4e) 0%, var(--ball-dark, #7c1425) 66%, #2c070d 100%);
+            box-shadow:
+                inset -6px -8px 14px rgba(0, 0, 0, 0.3),
+                inset 6px 8px 16px rgba(255, 255, 255, 0.24),
+                0 12px 20px rgba(0, 0, 0, 0.32);
+            transition: transform 0.3s var(--elka-ease), opacity 0.3s ease;
+        }
+
+        .toy-ghost::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            width: 32%;
+            height: 12%;
+            min-height: 5px;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 5px 5px;
+            background: linear-gradient(180deg, #ffe8b0, #c99a3e);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+
+        .toy-sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .toy-ghost--shape {
+            background: none;
+            box-shadow: none;
+        }
+
+        .toy-ghost--shape::before {
+            display: none;
+        }
+
+        .toy-shape {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 9px 12px rgba(0, 0, 0, 0.38));
+        }
+
+        .toy-num {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            z-index: 3;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid rgba(18, 50, 74, 0.28);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            color: #12324a;
+            font-size: 0.62rem;
+            font-weight: 800;
+            line-height: 18px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .tree-toy img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            opacity: 0;
+            filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.38));
+            transition: transform 0.3s var(--elka-ease), opacity 0.4s ease;
+        }
+
+        .tree-toy.toy-loaded img { opacity: 1; }
+        .tree-toy.toy-loaded .toy-ghost { opacity: 0; visibility: hidden; }
+
+        .tree-toy:hover .toy-ghost,
+        .tree-toy:hover img {
+            transform: scale(1.09) rotate(-2deg);
+        }
+
+        .tree-hint {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px auto 6px;
+            padding: 0 14px;
+            color: #b9d3e3;
+            font-size: 0.82rem;
+            text-align: center;
+        }
+        .tree-hint i { color: var(--elka-gold); }
+
+        /* --- КАРТОЧКА С ФОРМОЙ --- */
+        .elka-form-card {
+            position: relative;
+            padding: 32px 30px 28px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #dbe6f1;
+            box-shadow: 0 16px 36px -28px rgba(15, 44, 68, 0.32);
+        }
+
+        .elka-form-card .section-kicker { margin-bottom: 12px; }
+
+        .elka-form-card h2 {
+            font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #0f2c44;
+            margin-bottom: 8px;
+        }
+
+        .elka-form-card > p {
+            color: var(--elka-muted);
+            font-size: 0.92rem;
+            margin-bottom: 22px;
+        }
+
+        .wish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field label,
+        .role-field legend {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #36546f;
+            letter-spacing: 0.01em;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #dbe6f1;
+            border-radius: 6px;
+            background: #fbfdff;
+            color: var(--elka-ink);
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .field textarea {
+            min-height: 112px;
+            resize: vertical;
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder { color: #9db0c3; }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: #2b6c9e;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(43, 108, 158, 0.12);
+        }
+
+        .role-field {
+            border: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .role-option {
+            position: relative;
+            display: block;
+        }
+
+        .role-option input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+        }
+
+        .role-option span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1.5px solid #dbe6f1;
+            border-radius: 6px;
+            background: #f9fbfe;
+            color: #435f79;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.25;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .role-option span i {
+            color: #c58a2b;
+            font-size: 0.95rem;
+        }
+
+        .role-option input:checked + span {
+            border-color: var(--elka-navy);
+            background: #eef4fb;
+            color: var(--elka-ink);
+            box-shadow: inset 0 0 0 1px var(--elka-navy);
+        }
+
+        .role-option input:focus-visible + span {
+            box-shadow: 0 0 0 4px rgba(43, 108, 158, 0.18);
+        }
+
+        .wish-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: #5c7690;
+        }
+
+        .wish-consent input {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            accent-color: var(--elka-navy);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .wish-consent a {
+            color: var(--elka-blue, #2b6c9e);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dotted #9db8d2;
+        }
+
+        .wish-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 22px;
+            border: 1px solid #16304f;
+            border-radius: 6px;
+            background: #1e3a5f;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px -18px rgba(30, 58, 95, 0.7);
+            transition: background 0.2s ease;
+        }
+
+        .wish-submit:hover:not(:disabled) {
+            background: #16304f;
+        }
+
+        .wish-submit:disabled {
+            opacity: 0.68;
+            cursor: wait;
+        }
+
+        .form-note {
+            margin-top: 2px;
+            color: #8ba1b8;
+            font-size: 0.72rem;
+            text-align: center;
+        }
+
+        .form-status {
+            display: none;
+            padding: 14px 16px;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+        .form-status.show { display: block; }
+        .form-status.ok {
+            background: #eaf9f2;
+            border: 1px solid #bfe9d6;
+            color: #13724f;
+        }
+        .form-status.err {
+            background: #fdf0f0;
+            border: 1px solid #f3cccc;
+            color: #a33636;
+        }
+        .form-status a { color: inherit; font-weight: 700; }
+
+        /* --- КАК ЭТО РАБОТАЕТ --- */
+        .steps-section {
+            padding: 22px 0 86px;
+            background: #f8faff;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .step-card {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 24px 26px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid #dbe6f1;
+            box-shadow: 0 14px 30px -26px rgba(15, 44, 68, 0.32);
+            text-align: center;
+        }
+
+        .step-ico {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #eef6ee, #dfeee4);
+            color: #1f6b4d;
+            font-size: 1.3rem;
+        }
+
+        .step-card:nth-child(2) .step-ico {
+            background: linear-gradient(145deg, #fff6e4, #ffe9c2);
+            color: #b07717;
+        }
+        .step-card:nth-child(3) .step-ico {
+            background: linear-gradient(145deg, #fdeef1, #f8dbe2);
+            color: #b23c55;
+        }
+
+        .step-card h3 {
+            margin-bottom: 8px;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #0f2c44;
+        }
+
+        .step-card p {
+            color: var(--elka-muted);
+            font-size: 0.9rem;
+        }
+
+        .step-num {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #b9cbd9;
+            letter-spacing: 0.08em;
+        }
+
+        /* --- ФУТЕР --- */
+        .footer {
+            background: #ffffffea;
+            backdrop-filter: blur(4px);
+            border-top: 1px solid rgba(170, 195, 220, 0.5);
+            padding: 48px 0 30px;
+            margin-top: 0;
+        }
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .footer-address, .footer-contacts, .footer-social {
+            flex: 1 1 220px;
+        }
+        .footer h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer p {
+            color: #3b5672;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+        .footer-contacts p i {
+            width: 28px;
+            color: #2b6c9e;
+        }
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 8px;
+        }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #f0f4fa;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #1e3a5f;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border: 1px solid #e0eaf3;
+        }
+        .social-links a i {
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .social-links a:hover {
+            background: #1e3a5f;
+            color: white;
+            border-color: #1e3a5f;
+            transform: translateY(-2px);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 45px;
+            color: #7b95b3;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(170, 195, 220, 0.3);
+            padding-top: 25px;
+        }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 1040px) {
+            .tree-layout { gap: 28px; }
+            .elka-form-card { padding: 30px 26px 26px; }
+        }
+
+        @media (max-width: 960px) {
+            .tree-layout { grid-template-columns: 1fr; }
+            .tree-panel { max-width: 620px; margin: 0 auto; width: 100%; }
+            .elka-form-card { max-width: 640px; margin: 0 auto; width: 100%; }
+            .steps-grid { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+        }
+
+        @media (max-width: 850px) {
+            .container { padding: 0 30px; }
+            .header .container { flex-direction: column; align-items: stretch; }
+            .logo-area { justify-content: center; }
+            .nav-links { justify-content: center; gap: 12px; }
+            .nav-links a { font-size: 0.85rem; white-space: normal; text-align: center; }
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 0 20px; }
+            .elka-hero { padding: 58px 0 66px; }
+            .elka-hero p { font-size: 0.98rem; }
+            .elka-btn-primary,
+            .elka-btn-ghost { width: 100%; }
+            .tree-section { padding: 58px 0 24px; }
+            .section-head { margin-bottom: 30px; }
+            .tree-panel { padding: 18px 12px 16px; border-radius: 10px; }
+            .elka-form-card { padding: 26px 20px 24px; border-radius: 10px; }
+            .field-row { grid-template-columns: 1fr; }
+            .role-options { grid-template-columns: 1fr; }
+            .toy-string { height: 14px; }
+            .toy-num {
+                top: -3px;
+                right: -3px;
+                min-width: 16px;
+                height: 16px;
+                font-size: 0.55rem;
+                line-height: 16px;
+            }
+            .steps-section { padding-bottom: 62px; }
+            .footer .container { flex-direction: column; gap: 30px; text-align: center; }
+            .social-links { justify-content: center; }
+        }
+
+        @media (max-width: 420px) {
+            .elka-hero h1 { font-size: 2.45rem; }
+            .elka-badge { font-size: 0.66rem; padding: 7px 14px; }
+            .tree-panel { padding: 14px 8px 12px; }
+            .tree-hint { font-size: 0.74rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tree-toy-swing,
+            .tree-svg .bulb { animation: none; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="АНО Центр Надежда">
+    <link rel="stylesheet" href="site-shared.css">
+    <style>
+        /* Строгий вид: у текстовых блоков нет всплывающих анимаций и сдвигов */
+        .nh-reveal,
+        .nh-reveal.nh-visible {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+        .elka-form-card,
+        .step-card {
+            transition: none !important;
+        }
+        .elka-form-card:hover,
+        .step-card:hover {
+            transform: none !important;
+        }
+        .elka-btn-primary,
+        .elka-btn-ghost {
+            transition: background 0.2s ease, border-color 0.2s ease !important;
+        }
+        .elka-btn-primary:hover,
+        .elka-btn-ghost:hover,
+        .elka-btn-primary:active,
+        .elka-btn-ghost:active {
+            transform: none !important;
+        }
+        .social-links a {
+            border-radius: 6px !important;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo-area">
+            <div class="logo-placeholder">
+                <img src="Логотип с подсветкой.png" alt="АНО Центр помощи «Надежда»" onerror="this.onerror=null; this.parentElement.innerHTML='🤝';">
+            </div>
+            <div class="logo-text">АНО Центр «Надежда»</div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="organizah.html">Об организации</a>
+            <a href="team.html">Наша команда</a>
+            <a href="help.html">Кому помогаем</a>
+            <a href="partner.html">Наши партнеры</a>
+            <a href="contact.html">Отзывы</a>
+            <a href="what_help.html">Как помочь</a>
+            <a href="photo.html">Фотогалерея</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- ГЕРОЙ -->
+    <section class="elka-hero">
+        <div class="container elka-hero-inner">
+            <div class="elka-badge"><i class="fas fa-snowflake"></i> Новогодняя акция центра «Надежда»</div>
+            <h1>Ёлка <span>желаний</span></h1>
+            <p>Загадайте своё желание или станьте добрым волшебником для того, кто очень ждёт чуда. Пусть эта зима станет теплее для каждого.</p>
+            <div class="elka-hero-actions">
+                <a href="#wish-form" class="elka-btn-primary"><i class="fas fa-star"></i> Загадать желание</a>
+                <a href="#tree" class="elka-btn-ghost"><i class="fas fa-tree"></i> Посмотреть ёлку</a>
+            </div>
+            <div class="elka-hero-note"><i class="fas fa-heart"></i> Каждое желание важно</div>
+        </div>
+    </section>
+
+    <!-- ЁЛКА И ФОРМА -->
+    <section class="tree-section" id="tree">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker"><i class="fas fa-gift"></i> Наша ёлка</div>
+                <h2>Игрушки с желаниями</h2>
+                <p>На ветках ёлки — игрушки с желаниями. Каждая из них — чья-то маленькая мечта, которой нужен добрый волшебник.</p>
+            </div>
+
+            <div class="tree-layout">
+                <!-- ПАНЕЛЬ С ЁЛКОЙ -->
+                <div class="tree-panel">
+                    <!-- Формы игрушек-заглушек: шар рисуется стилями, остальные — этим спрайтом -->
+                    <svg class="toy-sprite" aria-hidden="true" focusable="false">
+                        <defs>
+                            <g id="toy-shape-star">
+                                <path d="M50 7 L61 37 L94 38 L68 58 L77 92 L50 73 L23 92 L32 58 L6 38 L39 37 Z"
+                                      fill="var(--ball, #f0a93b)" stroke="var(--ball-dark, #a35f0c)"
+                                      stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M50 19 L58 39 L80 40 L63 53 L69 76 L50 63 L31 76 L37 53 L20 40 L42 39 Z"
+                                      fill="#ffffff" opacity="0.17"/>
+                                <circle cx="38" cy="34" r="3.2" fill="#ffffff" opacity="0.55"/>
+                            </g>
+
+                            <g id="toy-shape-candle">
+                                <path d="M50 8 C58 20 65 27 65 35 C65 45 58 51 50 51 C42 51 35 45 35 35 C35 27 42 20 50 8 Z"
+                                      fill="#ffd166" stroke="#dda43a" stroke-width="1.5"/>
+                                <path d="M50 21 C54 28 58 31 58 36 C58 41 54 44 50 44 C46 44 42 41 42 36 C42 31 46 28 50 21 Z"
+                                      fill="#fff3bf"/>
+                                <rect x="48.5" y="49" width="3" height="8" rx="1.5" fill="#5a3a1a"/>
+                                <rect x="34" y="56" width="32" height="37" rx="5"
+                                      fill="var(--ball, #d43a4e)" stroke="var(--ball-dark, #7c1425)" stroke-width="2"/>
+                                <path d="M34 61 Q40 57 44 61 L44 93 L34 93 Z" fill="#ffffff" opacity="0.18"/>
+                                <path d="M34 56 L34 65 Q38 71 42 65 L42 56 Z" fill="#ffffff" opacity="0.36"/>
+                                <ellipse cx="50" cy="93" rx="18" ry="4" fill="var(--ball-dark, #7c1425)" opacity="0.75"/>
+                            </g>
+
+                            <g id="toy-shape-clock">
+                                <path d="M42 8 Q50 1 58 8" fill="none" stroke="var(--ball-dark, #a35f0c)"
+                                      stroke-width="5" stroke-linecap="round"/>
+                                <circle cx="50" cy="54" r="38" fill="var(--ball, #f0a93b)"
+                                        stroke="var(--ball-dark, #a35f0c)" stroke-width="2"/>
+                                <circle cx="50" cy="54" r="30" fill="#fff8e7" stroke="#c99a3e" stroke-width="2"/>
+                                <g stroke="#7a5a24" stroke-width="2" stroke-linecap="round">
+                                    <path d="M50 31 L50 36"/>
+                                    <path d="M50 72 L50 77"/>
+                                    <path d="M27 54 L32 54"/>
+                                    <path d="M68 54 L73 54"/>
+                                </g>
+                                <path d="M50 54 L50 38" stroke="#243b53" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M50 54 L62 60" stroke="#243b53" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="50" cy="54" r="3.5" fill="#243b53"/>
+                                <path d="M25 35 A34 34 0 0 1 59 22" fill="none" stroke="#ffffff"
+                                      stroke-width="3" opacity="0.35" stroke-linecap="round"/>
+                            </g>
+
+                            <g id="toy-shape-bird">
+                                <path d="M28 58 L8 50 L16 66 L6 75 L31 72 Z" fill="var(--ball-dark, #1c477f)"/>
+                                <path d="M28 48 C31 29 50 20 67 27 C83 33 88 50 79 63 C69 78 45 82 32 70 C25 63 24 55 28 48 Z"
+                                      fill="var(--ball, #4a86d8)" stroke="var(--ball-dark, #1c477f)" stroke-width="2"/>
+                                <path d="M40 47 C49 40 64 42 69 52 C63 63 49 67 40 60 C35 56 35 51 40 47 Z"
+                                      fill="#ffffff" opacity="0.25" stroke="var(--ball-dark, #1c477f)" stroke-width="1.5"/>
+                                <circle cx="64" cy="33" r="3" fill="#1b2633"/>
+                                <circle cx="65" cy="32" r="1" fill="#ffffff"/>
+                                <path d="M78 36 L92 40 L78 45 Z" fill="#f0a93b" stroke="#b07717"
+                                      stroke-width="1.2" stroke-linejoin="round"/>
+                                <path d="M48 78 L44 89 M60 78 L64 89" stroke="#c99a3e"
+                                      stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                        </defs>
+                    </svg>
+
+                    <div class="tree-wrap" id="treeWrap">
+                        <svg class="tree-svg" viewBox="0 0 600 760" role="img" aria-label="Новогодняя ёлка желаний">
+                            <defs>
+                                <linearGradient id="treeGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#2a7f60"/>
+                                    <stop offset="0.5" stop-color="#166049"/>
+                                    <stop offset="1" stop-color="#0a3a2b"/>
+                                </linearGradient>
+                                <linearGradient id="treeGrad2" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#257556"/>
+                                    <stop offset="0.55" stop-color="#125640"/>
+                                    <stop offset="1" stop-color="#083224"/>
+                                </linearGradient>
+                                <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#7a4a2b"/>
+                                    <stop offset="1" stop-color="#3f2414"/>
+                                </linearGradient>
+                                <radialGradient id="starHalo">
+                                    <stop offset="0" stop-color="#ffe7a6" stop-opacity="0.9"/>
+                                    <stop offset="0.45" stop-color="#ffcd7e" stop-opacity="0.35"/>
+                                    <stop offset="1" stop-color="#ffcd7e" stop-opacity="0"/>
+                                </radialGradient>
+                                <filter id="starGlow" x="-80%" y="-80%" width="260%" height="260%">
+                                    <feGaussianBlur stdDeviation="7" result="b"/>
+                                    <feMerge>
+                                        <feMergeNode in="b"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                                <filter id="bulbGlow" x="-120%" y="-120%" width="340%" height="340%">
+                                    <feGaussianBlur stdDeviation="3.5" result="b"/>
+                                    <feMerge>
+                                        <feMergeNode in="b"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Снег под ёлкой -->
+                            <ellipse cx="300" cy="722" rx="245" ry="34" fill="#eaf6ff" opacity="0.16"/>
+
+                            <!-- Ствол -->
+                            <rect x="278" y="628" width="44" height="100" rx="9" fill="url(#trunkGrad)"/>
+
+                            <!-- Верхний ярус -->
+                            <path d="M300 92 C 330 148 370 222 402 284 C 370 264 336 274 300 292 C 264 274 230 264 198 284 C 230 222 270 148 300 92 Z" fill="url(#treeGrad)"/>
+                            <!-- Средний ярус -->
+                            <path d="M300 190 C 350 268 410 366 458 454 C 414 430 362 442 300 462 C 238 442 186 430 142 454 C 190 366 250 268 300 190 Z" fill="url(#treeGrad2)"/>
+                            <!-- Нижний ярус -->
+                            <path d="M300 330 C 365 430 450 552 512 656 C 448 626 382 640 300 666 C 218 640 152 626 88 656 C 150 552 235 430 300 330 Z" fill="url(#treeGrad)"/>
+
+                            <!-- Снежные шапки на ярусах -->
+                            <path d="M202 282 C 234 262 268 274 300 291 C 332 274 366 262 398 282" fill="none" stroke="#eef9ff" stroke-width="6" stroke-linecap="round" opacity="0.78"/>
+                            <path d="M146 452 C 192 428 246 442 300 461 C 354 442 408 428 454 452" fill="none" stroke="#eef9ff" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+                            <path d="M92 654 C 156 624 228 641 300 665 C 372 641 444 624 508 654" fill="none" stroke="#f4fbff" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+
+                            <!-- Гирлянды -->
+                            <path d="M228 208 Q 300 246 372 208" fill="none" stroke="#ffd77a" stroke-width="1.5" stroke-dasharray="2 9" opacity="0.45"/>
+                            <path d="M170 382 Q 300 432 430 382" fill="none" stroke="#ffd77a" stroke-width="1.5" stroke-dasharray="2 10" opacity="0.4"/>
+                            <path d="M120 578 Q 300 634 480 578" fill="none" stroke="#ffd77a" stroke-width="1.5" stroke-dasharray="2 11" opacity="0.38"/>
+
+                            <!-- Лампочки -->
+                            <g filter="url(#bulbGlow)">
+                                <circle class="bulb" cx="250" cy="219" r="4.6" fill="#ffd166"/>
+                                <circle class="bulb" cx="300" cy="233" r="4.6" fill="#ff8fa3"/>
+                                <circle class="bulb" cx="350" cy="219" r="4.6" fill="#86e3ff"/>
+                                <circle class="bulb" cx="200" cy="393" r="4.8" fill="#fff2b2"/>
+                                <circle class="bulb" cx="250" cy="411" r="4.8" fill="#ff8fa3"/>
+                                <circle class="bulb" cx="300" cy="420" r="4.8" fill="#ffd166"/>
+                                <circle class="bulb" cx="350" cy="411" r="4.8" fill="#86e3ff"/>
+                                <circle class="bulb" cx="400" cy="393" r="4.8" fill="#fff2b2"/>
+                                <circle class="bulb" cx="160" cy="590" r="5" fill="#86e3ff"/>
+                                <circle class="bulb" cx="215" cy="608" r="5" fill="#ffd166"/>
+                                <circle class="bulb" cx="270" cy="620" r="5" fill="#ff8fa3"/>
+                                <circle class="bulb" cx="330" cy="620" r="5" fill="#fff2b2"/>
+                                <circle class="bulb" cx="385" cy="608" r="5" fill="#86e3ff"/>
+                                <circle class="bulb" cx="440" cy="590" r="5" fill="#ffd166"/>
+                            </g>
+
+                            <!-- Звезда -->
+                            <circle cx="300" cy="50" r="52" fill="url(#starHalo)"/>
+                            <path d="M300 6 L313 37 L346 40 L321 62 L329 94 L300 76 L271 94 L279 62 L254 40 L287 37 Z"
+                                  fill="#ffe39a" filter="url(#starGlow)"/>
+                        </svg>
+
+                        <!--
+                            ИГРУШКИ НА ЁЛКЕ
+                            Чтобы фото игрушки появилось на ёлке, положите PNG с прозрачным
+                            фоном в папку «toys» с именем toy-01.png … toy-13.png.
+                            Размер и положение меняются через --x, --y, --s.
+                        -->
+                        <div class="tree-toys" aria-hidden="true">
+                            <div class="tree-toy" style="--x:50%; --y:14%; --s:.85; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.2s; --delay:-.4s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost"></span><span class="toy-num">1</span>
+                                        <img src="toys/toy-01.png" alt="Ёлочная игрушка 1" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:41%; --y:26%; --s:.95; --ball:#f0a93b; --ball-dark:#a35f0c; --dur:5.8s; --delay:-1.3s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">2</span>
+                                        <img src="toys/toy-02.png" alt="Ёлочная игрушка 2" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:59%; --y:30%; --s:.9; --ball:#3a9c8c; --ball-dark:#175a4f; --dur:6.1s; --delay:-2.1s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-candle"></use></svg></span><span class="toy-num">3</span>
+                                        <img src="toys/toy-03.png" alt="Ёлочная игрушка 3" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:35%; --y:44%; --s:1; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.5s; --delay:-.9s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-clock"></use></svg></span><span class="toy-num">4</span>
+                                        <img src="toys/toy-04.png" alt="Ёлочная игрушка 4" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:50%; --y:40%; --s:.8; --ball:#4a86d8; --ball-dark:#1c477f; --dur:6.4s; --delay:-1.7s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost"></span><span class="toy-num">5</span>
+                                        <img src="toys/toy-05.png" alt="Ёлочная игрушка 5" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:65%; --y:47%; --s:.95; --ball:#f0a93b; --ball-dark:#a35f0c; --dur:5.9s; --delay:-2.6s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-bird"></use></svg></span><span class="toy-num">6</span>
+                                        <img src="toys/toy-06.png" alt="Ёлочная игрушка 6" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:30%; --y:57%; --s:1.05; --ball:#3a9c8c; --ball-dark:#175a4f; --dur:5.3s; --delay:-1.1s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">7</span>
+                                        <img src="toys/toy-07.png" alt="Ёлочная игрушка 7" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:45%; --y:54%; --s:.9; --ball:#b45ad0; --ball-dark:#64247a; --dur:6.2s; --delay:-2.9s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost"></span><span class="toy-num">8</span>
+                                        <img src="toys/toy-08.png" alt="Ёлочная игрушка 8" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:56%; --y:58%; --s:1; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.7s; --delay:-1.9s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-candle"></use></svg></span><span class="toy-num">9</span>
+                                        <img src="toys/toy-09.png" alt="Ёлочная игрушка 9" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:68%; --y:68%; --s:.9; --ball:#f0a93b; --ball-dark:#a35f0c; --dur:6.3s; --delay:-.6s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-clock"></use></svg></span><span class="toy-num">10</span>
+                                        <img src="toys/toy-10.png" alt="Ёлочная игрушка 10" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:35%; --y:72%; --s:1.1; --ball:#4a86d8; --ball-dark:#1c477f; --dur:5.4s; --delay:-2.4s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost"></span><span class="toy-num">11</span>
+                                        <img src="toys/toy-11.png" alt="Ёлочная игрушка 11" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:50%; --y:69%; --s:.85; --ball:#3a9c8c; --ball-dark:#175a4f; --dur:6.1s; --delay:-1.4s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-bird"></use></svg></span><span class="toy-num">12</span>
+                                        <img src="toys/toy-12.png" alt="Ёлочная игрушка 12" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tree-toy" style="--x:61%; --y:76%; --s:.95; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.8s; --delay:-2.8s;">
+                                <div class="tree-toy-swing">
+                                    <span class="toy-string"></span>
+                                    <span class="toy-visual">
+                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">13</span>
+                                        <img src="toys/toy-13.png" alt="Ёлочная игрушка 13" width="200" height="200" decoding="async">
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tree-hint"><i class="fas fa-wand-magic-sparkles"></i> Каждая игрушка на ёлке — чьё-то заветное желание</div>
+                </div>
+
+                <!-- ФОРМА -->
+                <div class="elka-form-card" id="wish-form">
+                    <div class="section-kicker"><i class="fas fa-pen"></i> Оставить заявку</div>
+                    <h2>Напишите нам</h2>
+                    <p>Расскажите, для кого желание и о чём мечтается, — или предложите свою помощь. Мы свяжемся с вами, чтобы всё уточнить.</p>
+
+                    <form class="wish-form" id="wishForm" action="https://formspree.io/f/xwvryqla" method="POST">
+                        <input type="hidden" name="_subject" value="Ёлка желаний — новая заявка">
+                        <input type="hidden" name="form_name" value="Ёлка желаний">
+                        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="wishName">Ваше имя *</label>
+                                <input id="wishName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="wishPhone">Телефон *</label>
+                                <input id="wishPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="wishEmail">Email</label>
+                            <input id="wishEmail" name="email" type="email" placeholder="example@mail.ru" autocomplete="email">
+                        </div>
+
+                        <fieldset class="role-field">
+                            <legend>Я хочу</legend>
+                            <div class="role-options">
+                                <label class="role-option">
+                                    <input type="radio" name="role" value="Загадать желание" checked>
+                                    <span><i class="fas fa-star"></i> Загадать желание</span>
+                                </label>
+                                <label class="role-option">
+                                    <input type="radio" name="role" value="Исполнить желание">
+                                    <span><i class="fas fa-gift"></i> Исполнить желание</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="wishFor">Для кого желание</label>
+                            <input id="wishFor" name="wish_for" type="text" placeholder="Имя ребёнка, возраст">
+                        </div>
+
+                        <div class="field">
+                            <label for="wishText">Пожелание или предложение *</label>
+                            <textarea id="wishText" name="message" rows="4" placeholder="Опишите желание или чем вы хотели бы помочь…" required></textarea>
+                        </div>
+
+                        <label class="wish-consent">
+                            <input type="checkbox" name="agreement" value="yes" required>
+                            <span>Соглашаюсь с <a href="Политика-по-обработке-персональных-данных.pdf" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a></span>
+                        </label>
+
+                        <button type="submit" class="wish-submit">
+                            <span>Отправить заявку</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+
+                        <div class="form-status" id="wishStatus" role="status" aria-live="polite"></div>
+                        <p class="form-note">Данные используются только для связи по вашей заявке.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАК ЭТО РАБОТАЕТ -->
+    <section class="steps-section">
+        <div class="container">
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <div class="step-ico"><i class="fas fa-star"></i></div>
+                    <h3>Загадайте желание</h3>
+                    <p>Заполните форму: расскажите, для кого желание и о чём мечтается.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <div class="step-ico"><i class="fas fa-tree"></i></div>
+                    <h3>Мы повесим игрушку</h3>
+                    <p>Ваше желание появится на нашей ёлке рядом с другими мечтами.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <div class="step-ico"><i class="fas fa-gift"></i></div>
+                    <h3>Чудо случится</h3>
+                    <p>Добрый волшебник выберет игрушку и поможет исполнить мечту.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-address">
+            <h4><i class="fas fa-map-marker-alt"></i> Адрес</h4>
+            <p>216456, СМОЛЕНСКАЯ ОБЛАСТЬ, М.О. ПОЧИНКОВСКИЙ, Д ЛУЧЕСА, УЛ САДОВАЯ, Д. 17А</p>
+        </div>
+        <div class="footer-contacts">
+            <h4><i class="fas fa-phone-alt"></i> Контакты</h4>
+            <p><i class="fas fa-phone-alt"></i> +7 (908) 281-36-78</p>
+            <p><i class="fas fa-phone-alt"></i> +7 (991) 519-89-87</p>
+            <p><i class="fas fa-envelope"></i> lapa0122@yandex.ru</p>
+        </div>
+        <div class="footer-social">
+            <h4><i class="fas fa-share-alt"></i> Мы в соцсетях</h4>
+            <div class="social-links">
+                <a href="https://vk.ru/id1106289480" target="_blank" rel="noopener noreferrer"><i class="fab fa-vk"></i> VK</a>
+                <a href="https://ok.ru/group/70000048244848" target="_blank" rel="noopener noreferrer"><i class="fab fa-odnoklassniki"></i> Одноклассники</a>
+                <a href="https://max.ru/join/hhFctbPPeQHQLstA1UNfmNgoU2gBixO4WHWefKIPVzs" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> MAX</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2025 АНО Центр «Надежда». Все права защищены.
+    </div>
+</footer>
+
+<script>
+    (function () {
+        "use strict";
+
+        /* ---------------- Игрушки на ёлке ---------------- */
+        // Настоящее фото показываем, только если файл действительно загрузился.
+        document.querySelectorAll(".tree-toy img").forEach(function (img) {
+            var toy = img.closest(".tree-toy");
+            if (!toy) return;
+
+            function markLoaded() {
+                if (img.naturalWidth > 4) toy.classList.add("toy-loaded");
+            }
+            function markMissing() {
+                toy.classList.remove("toy-loaded");
+            }
+
+            if (img.complete) markLoaded();
+            img.addEventListener("load", markLoaded);
+            img.addEventListener("error", markMissing);
+        });
+
+        /* ---------------- Отправка формы в Formspree ---------------- */
+        var form = document.getElementById("wishForm");
+        var statusEl = document.getElementById("wishStatus");
+        if (!form || !statusEl) return;
+
+        var submitBtn = form.querySelector(".wish-submit");
+        var submitHtml = submitBtn ? submitBtn.innerHTML : "";
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            statusEl.className = "form-status";
+            statusEl.textContent = "";
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Отправляем…</span>';
+            }
+
+            try {
+                var response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: { "Accept": "application/json" }
+                });
+
+                if (!response.ok) {
+                    var details = "";
+                    try {
+                        var data = await response.json();
+                        if (data && data.errors) {
+                            details = data.errors.map(function (e) { return e.message; }).join(" ");
+                        }
+                    } catch (e) {}
+                    throw new Error(details || "Не удалось отправить заявку.");
+                }
+
+                form.reset();
+                statusEl.className = "form-status ok show";
+                statusEl.innerHTML = "Спасибо! Заявка отправлена. Мы свяжемся с вами совсем скоро — и чудо обязательно случится.";
+            } catch (error) {
+                statusEl.className = "form-status err show";
+                statusEl.innerHTML = 'Не получилось отправить заявку. Попробуйте ещё раз или позвоните нам: <a href="tel:+79082813678">+7 (908) 281-36-78</a>.';
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = submitHtml;
+                }
+            }
+        });
+    })();
+</script>
+<script src="site-shared.js" defer></script>
+</body>
+</html>

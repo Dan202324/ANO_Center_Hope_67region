@@ -242,6 +242,85 @@
             color: #ffcd7e;
         }
 
+        /* --- Кнопка «Ёлка желаний» --- */
+        .hero-tree-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 22px;
+            padding: 11px 22px 11px 12px;
+            border-radius: 60px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #ffe3a3 0%, #ffcd7e 42%, #f5b04a 100%);
+            color: #3a2400;
+            box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .hero-tree-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -70%;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            transform: skewX(-22deg);
+            animation: treeBtnShine 4.6s ease-in-out infinite;
+            z-index: -1;
+        }
+        @keyframes treeBtnShine {
+            0%, 62% { left: -70%; }
+            82%, 100% { left: 135%; }
+        }
+        .hero-tree-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+        .hero-tree-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(150deg, #1f6b4d, #0d3b2b);
+            color: #ffe3a3;
+            font-size: 1.15rem;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.25);
+        }
+        .hero-tree-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            text-align: left;
+        }
+        .hero-tree-text strong {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+        }
+        .hero-tree-text small {
+            font-size: 0.72rem;
+            font-weight: 600;
+            opacity: 0.75;
+            letter-spacing: 0.02em;
+        }
+        .hero-tree-arrow {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            transition: transform 0.25s ease;
+        }
+        .hero-tree-btn:hover .hero-tree-arrow {
+            transform: translateX(4px);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-tree-btn::after { animation: none; display: none; }
+        }
+
         /* Виджет пожертвования */
         .donation-widget {
             background: rgba(255, 255, 255, 0.96);
@@ -739,6 +818,15 @@
                         </a>
                         
                     </div>
+
+                    <a href="elka.html" class="hero-tree-btn">
+                        <span class="hero-tree-icon"><i class="fas fa-tree"></i></span>
+                        <span class="hero-tree-text">
+                            <strong>Ёлка желаний</strong>
+                            <small>Загадайте желание</small>
+                        </span>
+                        <i class="fas fa-arrow-right hero-tree-arrow"></i>
+                    </a>
                 </div>
 
                 <!-- Виджет пожертвования с ручным QR-кодом и ссылкой -->
