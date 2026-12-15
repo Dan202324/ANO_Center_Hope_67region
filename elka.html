@@ -401,6 +401,20 @@
             transform: translateX(-50%);
         }
 
+        .toy-link {
+            display: block;
+            pointer-events: auto;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .toy-link:focus-visible {
+            outline: 2px solid #ffd77a;
+            outline-offset: 4px;
+        }
+
         .tree-toy-swing {
             transform-origin: 50% 0;
             animation: toySway var(--dur, 5.6s) ease-in-out infinite;
@@ -830,6 +844,111 @@
             letter-spacing: 0.08em;
         }
 
+        /* --- СПИСОК ИГРУШЕК С ЁЛКИ --- */
+        .gifts-section {
+            position: relative;
+            padding: 26px 0 74px;
+            background: linear-gradient(180deg, #f8faff 0%, #eef5fd 100%);
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .gift-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px 22px 22px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #dbe6f1;
+            box-shadow: 0 14px 36px -28px rgba(15, 44, 68, 0.32);
+            scroll-margin-top: 120px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gift-card:target {
+            border-color: #e0a84a;
+            box-shadow: 0 0 0 3px rgba(240, 169, 59, 0.22), 0 14px 36px -28px rgba(15, 44, 68, 0.32);
+        }
+
+        .gift-card:hover {
+            border-color: #c9dcee;
+        }
+
+        .gift-num {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            padding: 5px 12px;
+            border-radius: 4px;
+            background: #fff4dd;
+            color: #a97012;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .gift-num i {
+            color: #d99a34;
+        }
+
+        .gift-title {
+            flex: 1;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #0f2c44;
+        }
+
+        .gift-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 18px;
+            border-radius: 6px;
+            border: 1px solid #16304f;
+            background: #1e3a5f;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .gift-btn:hover {
+            background: #16304f;
+        }
+
+        .gift-btn i {
+            font-size: 0.78rem;
+        }
+
+        .gifts-note {
+            max-width: 760px;
+            margin: 28px auto 0;
+            text-align: center;
+            color: var(--elka-muted);
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .gifts-note a {
+            color: var(--elka-blue);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px dotted #9db8d2;
+        }
+
         /* --- ФУТЕР --- */
         .footer {
             background: #ffffffea;
@@ -916,6 +1035,7 @@
             .tree-layout { grid-template-columns: 1fr; }
             .tree-panel { max-width: 620px; margin: 0 auto; width: 100%; }
             .elka-form-card { max-width: 640px; margin: 0 auto; width: 100%; }
+            .gifts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
             .steps-grid { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
         }
 
@@ -948,6 +1068,9 @@
                 font-size: 0.55rem;
                 line-height: 16px;
             }
+            .gifts-section { padding: 18px 0 56px; }
+            .gifts-grid { grid-template-columns: 1fr; max-width: 520px; }
+            .gift-card { padding: 22px 18px 20px; }
             .steps-section { padding-bottom: 62px; }
             .footer .container { flex-direction: column; gap: 30px; text-align: center; }
             .social-links { justify-content: center; }
@@ -1023,6 +1146,7 @@
             <a href="contact.html">Отзывы</a>
             <a href="what_help.html">Как помочь</a>
             <a href="photo.html">Фотогалерея</a>
+            <a href="letter.html">Благодарности</a>
         </nav>
     </div>
 </header>
@@ -1036,6 +1160,7 @@
             <p>Загадайте своё желание или станьте добрым волшебником для того, кто очень ждёт чуда. Пусть эта зима станет теплее для каждого.</p>
             <div class="elka-hero-actions">
                 <a href="#wish-form" class="elka-btn-primary"><i class="fas fa-star"></i> Загадать желание</a>
+                <a href="#gifts" class="elka-btn-ghost"><i class="fas fa-gift"></i> Выбрать подарок</a>
                 <a href="#tree" class="elka-btn-ghost"><i class="fas fa-tree"></i> Посмотреть ёлку</a>
             </div>
             <div class="elka-hero-note"><i class="fas fa-heart"></i> Каждое желание важно</div>
@@ -1202,131 +1327,114 @@
                         <!--
                             ИГРУШКИ НА ЁЛКЕ
                             Чтобы фото игрушки появилось на ёлке, положите PNG с прозрачным
-                            фоном в папку «toys» с именем toy-01.png … toy-13.png.
+                            фоном в папку «toys» с именем toy-01.png … toy-09.png.
                             Размер и положение меняются через --x, --y, --s.
+                            Номер игрушки на ёлке соответствует подарку в списке ниже (#gift-1 … #gift-9).
                         -->
-                        <div class="tree-toys" aria-hidden="true">
+                        <div class="tree-toys">
                             <div class="tree-toy" style="--x:50%; --y:14%; --s:.85; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.2s; --delay:-.4s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost"></span><span class="toy-num">1</span>
-                                        <img src="toys/toy-01.png" alt="Ёлочная игрушка 1" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-1" aria-label="Игрушка 1 — Плед 150х200 LOVEBERRY">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost"></span><span class="toy-num">1</span>
+                                            <img src="toys/toy-01.png" alt="Ёлочная игрушка 1" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:41%; --y:26%; --s:.95; --ball:#f0a93b; --ball-dark:#a35f0c; --dur:5.8s; --delay:-1.3s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">2</span>
-                                        <img src="toys/toy-02.png" alt="Ёлочная игрушка 2" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-2" aria-label="Игрушка 2 — Стельки ортопедические SOFT TECH">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">2</span>
+                                            <img src="toys/toy-02.png" alt="Ёлочная игрушка 2" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:59%; --y:30%; --s:.9; --ball:#3a9c8c; --ball-dark:#175a4f; --dur:6.1s; --delay:-2.1s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-candle"></use></svg></span><span class="toy-num">3</span>
-                                        <img src="toys/toy-03.png" alt="Ёлочная игрушка 3" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-3" aria-label="Игрушка 3 — Косметический набор Marrakech">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-candle"></use></svg></span><span class="toy-num">3</span>
+                                            <img src="toys/toy-03.png" alt="Ёлочная игрушка 3" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:35%; --y:44%; --s:1; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.5s; --delay:-.9s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-clock"></use></svg></span><span class="toy-num">4</span>
-                                        <img src="toys/toy-04.png" alt="Ёлочная игрушка 4" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-4" aria-label="Игрушка 4 — Набор OLLIN CARE">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-clock"></use></svg></span><span class="toy-num">4</span>
+                                            <img src="toys/toy-04.png" alt="Ёлочная игрушка 4" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:50%; --y:40%; --s:.8; --ball:#4a86d8; --ball-dark:#1c477f; --dur:6.4s; --delay:-1.7s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost"></span><span class="toy-num">5</span>
-                                        <img src="toys/toy-05.png" alt="Ёлочная игрушка 5" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-5" aria-label="Игрушка 5 — Набор для бритья Gillette Fusion5">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost"></span><span class="toy-num">5</span>
+                                            <img src="toys/toy-05.png" alt="Ёлочная игрушка 5" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:65%; --y:47%; --s:.95; --ball:#f0a93b; --ball-dark:#a35f0c; --dur:5.9s; --delay:-2.6s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-bird"></use></svg></span><span class="toy-num">6</span>
-                                        <img src="toys/toy-06.png" alt="Ёлочная игрушка 6" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-6" aria-label="Игрушка 6 — Новогодний плед «Павлина»">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-bird"></use></svg></span><span class="toy-num">6</span>
+                                            <img src="toys/toy-06.png" alt="Ёлочная игрушка 6" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:30%; --y:57%; --s:1.05; --ball:#3a9c8c; --ball-dark:#175a4f; --dur:5.3s; --delay:-1.1s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">7</span>
-                                        <img src="toys/toy-07.png" alt="Ёлочная игрушка 7" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-7" aria-label="Игрушка 7 — Восстанавливающий набор Pantene">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">7</span>
+                                            <img src="toys/toy-07.png" alt="Ёлочная игрушка 7" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:45%; --y:54%; --s:.9; --ball:#b45ad0; --ball-dark:#64247a; --dur:6.2s; --delay:-2.9s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost"></span><span class="toy-num">8</span>
-                                        <img src="toys/toy-08.png" alt="Ёлочная игрушка 8" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-8" aria-label="Игрушка 8 — Выпрямитель для волос Riwa">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost"></span><span class="toy-num">8</span>
+                                            <img src="toys/toy-08.png" alt="Ёлочная игрушка 8" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                             <div class="tree-toy" style="--x:56%; --y:58%; --s:1; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.7s; --delay:-1.9s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-candle"></use></svg></span><span class="toy-num">9</span>
-                                        <img src="toys/toy-09.png" alt="Ёлочная игрушка 9" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="tree-toy" style="--x:68%; --y:68%; --s:.9; --ball:#f0a93b; --ball-dark:#a35f0c; --dur:6.3s; --delay:-.6s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-clock"></use></svg></span><span class="toy-num">10</span>
-                                        <img src="toys/toy-10.png" alt="Ёлочная игрушка 10" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="tree-toy" style="--x:35%; --y:72%; --s:1.1; --ball:#4a86d8; --ball-dark:#1c477f; --dur:5.4s; --delay:-2.4s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost"></span><span class="toy-num">11</span>
-                                        <img src="toys/toy-11.png" alt="Ёлочная игрушка 11" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="tree-toy" style="--x:50%; --y:69%; --s:.85; --ball:#3a9c8c; --ball-dark:#175a4f; --dur:6.1s; --delay:-1.4s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-bird"></use></svg></span><span class="toy-num">12</span>
-                                        <img src="toys/toy-12.png" alt="Ёлочная игрушка 12" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="tree-toy" style="--x:61%; --y:76%; --s:.95; --ball:#d43a4e; --ball-dark:#7c1425; --dur:5.8s; --delay:-2.8s;">
-                                <div class="tree-toy-swing">
-                                    <span class="toy-string"></span>
-                                    <span class="toy-visual">
-                                        <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-star"></use></svg></span><span class="toy-num">13</span>
-                                        <img src="toys/toy-13.png" alt="Ёлочная игрушка 13" width="200" height="200" decoding="async">
-                                    </span>
-                                </div>
+                                <a class="toy-link" href="#gift-9" aria-label="Игрушка 9 — Зарядное устройство Samsung 45W">
+                                    <div class="tree-toy-swing">
+                                        <span class="toy-string"></span>
+                                        <span class="toy-visual">
+                                            <span class="toy-ghost toy-ghost--shape"><svg class="toy-shape" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#toy-shape-candle"></use></svg></span><span class="toy-num">9</span>
+                                            <img src="toys/toy-09.png" alt="Ёлочная игрушка 9" width="200" height="200" decoding="async">
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                     </div>
 
-                    <div class="tree-hint"><i class="fas fa-wand-magic-sparkles"></i> Каждая игрушка на ёлке — чьё-то заветное желание</div>
+                    <div class="tree-hint"><i class="fas fa-wand-magic-sparkles"></i> Нажмите на игрушку на ёлке — она подскажет, что подарить</div>
                 </div>
 
                 <!-- ФОРМА -->
@@ -1395,6 +1503,75 @@
                     </form>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- СПИСОК ИГРУШЕК С ЁЛКИ -->
+    <section class="gifts-section" id="gifts">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker"><i class="fas fa-shopping-bag"></i> Игрушки с ёлки</div>
+                <h2>Что можно подарить</h2>
+                <p>На нашей ёлке девять игрушек-желаний. Нажмите на игрушку на ёлке или выберите её в списке — откроется карточка подарка на Wildberries. Спасибо, что помогаете делать чудеса!</p>
+            </div>
+
+            <div class="gifts-grid">
+                <article class="gift-card" id="gift-1">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 1</span>
+                    <h3 class="gift-title">Плед 150х200 плюшевый на диван детский, LOVEBERRY</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/246923953/detail.aspx?size=386857182" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-2">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 2</span>
+                    <h3 class="gift-title">Стельки ортопедические для обуви SOFT TECH, Orto</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/310970373/detail.aspx?size=470511935" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-3">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 3</span>
+                    <h3 class="gift-title">Шампунь, бальзам, маска, спрей — косметический набор Marrakech</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/983395249/detail.aspx?size=1472170921" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-4">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 4</span>
+                    <h3 class="gift-title">Набор шампунь и кондиционер с кератином для волос OLLIN CARE, Ollin Professional</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/181954283/detail.aspx?size=300271617" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-5">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 5</span>
+                    <h3 class="gift-title">Набор для бритья мужской Gillette Fusion5: 12 кассет и гель GILLETTE</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/698920085/detail.aspx?size=970733882" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-6">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 6</span>
+                    <h3 class="gift-title">Плед новогодний в подарок 200х220 на диван и кровать, год Козы, «Павлина»</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/2016804582/detail.aspx?size=3544597824" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-7">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 7</span>
+                    <h3 class="gift-title">Шампунь и бальзам для волос, восстанавливающий набор PANTENE</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/180964629/detail.aspx?size=298969668" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-8">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 8</span>
+                    <h3 class="gift-title">Выпрямитель для волос, утюжок профессиональный титановый, RIWA</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/365928836/detail.aspx?size=536089906" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="gift-card" id="gift-9">
+                    <span class="gift-num"><i class="fas fa-gift"></i> Игрушка 9</span>
+                    <h3 class="gift-title">Зарядное устройство для Samsung 45W с кабелем Type-C</h3>
+                    <a class="gift-btn" href="https://www.wildberries.ru/catalog/1087312341/detail.aspx?size=1610687217" target="_blank" rel="noopener noreferrer">Подарить <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </div>
+
+            <p class="gifts-note">Не получается открыть ссылку или нужна помощь с заказом? Напишите нам в <a href="#wish-form">форме ниже</a> или позвоните по телефону <a href="tel:+79082813678">+7 (908) 281-36-78</a> — мы подскажем.</p>
         </div>
     </section>
 
